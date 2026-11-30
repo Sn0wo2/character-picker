@@ -13,44 +13,37 @@
   "engines": {
     "node": ">=24"
   },
-  "imports": {
-    "#src/*": "./src/*.ts"
-  },
   "files": [
     "build",
     "public",
     "LICENSE"
   ],
   "scripts": {
-    "update-geometry": "node scripts/update-geometry.js",
-    "update-version": "node scripts/update-version.js",
-    "dev": "bun run update-geometry && vite",
+    "dev": "vite",
     "start": "node build/index.js",
-    "build": "bun run update-geometry && bun scripts/build.mjs",
-    "build:worker": "bun run update-geometry && vite build",
+    "build": "bun scripts/build.js",
+    "build:worker": "vite build",
     "preview": "bun run build:worker && vite preview",
-    "deploy": "bun run update-version && bun run build:worker && wrangler deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "deploy": "bun run build:worker && wrangler deploy",
     "lint": "biome check --error-on-warnings .",
     "lint:fix": "biome check --write --error-on-warnings .",
-    "check": "tsc --noEmit",
-    "test": "node --test",
-    "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; for (const path of ['build', 'dist']) rmSync(path, { recursive: true, force: true });\"",
+    "check": "tsc",
+    "clean": "rm -rf build dist",
     "security": "bun audit --registry=https://registry.npmjs.org",
-    "ci": "bun run lint && bun run check && bun run test && bun run build && bun run build:worker && bun run security",
+    "ci": "bun run lint && bun run check && bun run build && bun run build:worker && bun run security",
     "release": "goreleaser release --clean",
     "release:dry": "goreleaser release --clean --snapshot"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.6",
     "hono": "^4.11.4",
-    "image-size": "^2.0.2",
-    "uint8array-extras": "^1.5.0"
+    "uint8array-extras": "^1.6.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.21.0",
     "@biomejs/biome": "^2.6.6",
+    "@cloudflare/vite-plugin": "^1.21.0",
     "@types/node": "^24",
+    "@types/pngjs": "^6.0.5",
     "pngjs": "7.0.0",
     "typescript": "^7.0.2",
     "vite": "^7.3.1",

@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process"
 import { appendFileSync } from "node:fs"
 
-function git(command, options = {}) {
-  const result = spawnSync("git", command, { encoding: "utf8", ...options })
+function git(command) {
+  const result = spawnSync("git", command, { encoding: "utf8" })
   if (result.status !== 0) {
     throw new Error(`\`git ${command.join(" ")}\` failed: ${result.stderr?.trim() || result.stdout?.trim()}`)
   }
@@ -21,13 +21,11 @@ function main() {
   const version = process.env.VERSION
   const tag = `v${version}`
   const defaultBranch = process.env.DEFAULT_BRANCH
-  const packageDir = process.env.PACKAGE_DIR ?? "."
-  const manifest = packageDir === "." ? "package.json" : `${packageDir}/package.json`
   const push = (...command) => git(["-c", "credential.helper=!gh auth git-credential", "push", ...command])
 
   git(["config", "user.name", "github-actions[bot]"])
   git(["config", "user.email", "github-actions[bot]@users.noreply.github.com"])
-  git(["add", "-u", "--", manifest, "bun.lock"])
+  git(["add", "-u", "--", "package.json", "bun.lock"])
 
   const tagExists = gitSucceeds(["show-ref", "--verify", "--quiet", `refs/tags/${tag}`])
   const staged = !gitSucceeds(["diff", "--cached", "--quiet"])

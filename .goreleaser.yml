@@ -3,7 +3,6 @@ project_name: character-picker
 
 before:
   hooks:
-    - bun run update-version
     - bun run build
 
 builds:

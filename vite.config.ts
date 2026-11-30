@@ -1,18 +1,10 @@
 import { cloudflare } from "@cloudflare/vite-plugin"
 import { defineConfig } from "vite"
-import { metadataDefinitions } from "./scripts/metadata.ts"
+import { define } from "./scripts/define.ts"
 
 export default defineConfig({
   plugins: [cloudflare()],
-  define: metadataDefinitions,
-  environments: {
-    character_picker: {
-      build: {
-        emptyOutDir: true,
-        sourcemap: true,
-      },
-    },
-  },
+  define,
   build: {
     minify: true,
     sourcemap: true,
