@@ -48,7 +48,7 @@
     "uint8array-extras": "^1.5.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.21.0",
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@biomejs/biome": "^2.6.6",
     "@types/node": "^24",
     "pngjs": "7.0.0",
